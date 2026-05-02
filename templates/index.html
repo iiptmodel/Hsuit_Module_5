@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Select Test{% endblock %}
+
+{% block content %}
+<h2>Select a Test</h2>
+<div class="test-list">
+    {% for test in tests %}
+    <div class="test-card">
+        <h3>{{ test.name }}</h3>
+        <p>{{ test.description }}</p>
+        <a href="{{ url_for('take_test', test_id=test.id) }}" class="btn">Take Test</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

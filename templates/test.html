@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Take Test{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>{{ test.name }} Test</h2>
+    <div class="progress-container">
+        <div class="progress-bar" style="width: 100%;">All {{ questions|length }} Questions</div>
+    </div>
+    <form method="POST">
+    <label for="user_name">Name:</label>
+    <input type="text" id="user_name" name="user_name" required>
+
+    <label for="user_email">Email:</label>
+    <input type="email" id="user_email" name="user_email" required>
+
+    {% for question in questions %}
+    <div class="question">
+        <p>{{ question.question_text }}</p>
+        {% for key, value in question.options.items() %}
+        <label>
+            <input type="radio" name="question_{{ question.id }}" value="{{ key }}" required>
+            {{ value }}
+        </label>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn">Submit Test</button>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Test Report{% endblock %}
+
+{% block content %}
+<h2>Test Report for {{ user.name }}</h2>
+<p>Test: {{ test.name }}</p>
+<p>Score: {{ report.score }}/100</p>
+<h3>Feedback</h3>
+<div class="feedback-content">{{ report.feedback | safe }}</div>
+<a href="#" class="btn" onclick="window.print()">Download Report</a>
+{% endblock %}
